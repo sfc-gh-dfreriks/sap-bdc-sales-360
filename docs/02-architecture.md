@@ -62,8 +62,8 @@ Storage added | all 2,551,850 rows |
 table, which means L1 has a load step, a freshness question and a storage cost —
 none of which a view layer would have.
 
-This is a deliberate contrast with Finance 360, where L1 is six views, adds no
-storage, and has no refresh lag because a view cannot have one. The Sales 360 L1
+This is a deliberate contrast with Finance, where L1 is six views, adds no
+storage, and has no refresh lag because a view cannot have one. The Sales L1
 is five times the object count and carries the full row volume. The consequence
 and the recommendation are in
 [findings](05-findings.md#l1-is-not-zero-copy).
@@ -168,7 +168,7 @@ L2 | 53 |
 L1 | 0 |
 L0 shares, directly | 0 |
 
-This is a cleaner dependency graph than Finance 360, whose app splits its reads
+This is a cleaner dependency graph than Finance, whose app splits its reads
 roughly evenly between L2 and the L0 shares. Here there is exactly one contract:
 the app depends on L2 and on nothing else, so an L1 or L0 change can only reach
 the app through a dynamic table.

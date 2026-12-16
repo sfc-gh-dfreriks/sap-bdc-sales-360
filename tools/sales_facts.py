@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Extract every figure the Sales 360 deliverables quote, with its provenance.
+"""Extract every figure the Sales deliverables quote, with its provenance.
 
-Same contract as the Finance 360 extractor: nothing in the kit or deck is typed in
+Same contract as the Finance extractor: nothing in the kit or deck is typed in
 by hand, each figure is pulled live and stamped with the query that produced it.
 
-Sales 360 is NOT shaped like Finance 360, and the differences are the interesting
+Sales is NOT shaped like Finance, and the differences are the interesting
 part rather than an inconvenience:
 
   - SAP_BDC_L1 here is 31 plain tables holding ~2.55M rows. It is a materialised

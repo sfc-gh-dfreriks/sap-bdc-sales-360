@@ -5,7 +5,7 @@
 -- predictions, forecast-vs-actual). Requires a warehouse.
 -- =====================================================================
 
-create or replace schema SAP_SALES_360.SALES_360_L2 COMMENT='Sales 360 Layer 2 - Consumption/Analytics';
+create or replace schema SAP_SALES_360.SALES_360_L2 COMMENT='Sales Layer 2 - Consumption/Analytics';
 
 create or replace TABLE SAP_SALES_360.SALES_360_L2.ATTAINMENT_PREDICTIONS (
 	FORECAST_VERSION VARIANT,

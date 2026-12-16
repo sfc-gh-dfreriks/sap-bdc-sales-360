@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Sales 360 management summary.
+"""Build the Sales management summary.
 
     ~/Documents/SAP/Sales_360_Presales_Kit/01_Management_Summary.docx
 
@@ -118,7 +118,7 @@ def l1_views(F) -> int:
     """How many of L1's objects are views rather than base tables.
 
     Counted rather than assumed, because the whole L1 claim in this document turns
-    on it: Finance 360's L1 is all views, and this one is all base tables.
+    on it: Finance's L1 is all views, and this one is all base tables.
     """
     return sum(1 for t in F["l1_objects"] if t["TABLE_TYPE"] != "BASE TABLE")
 
@@ -235,12 +235,12 @@ def section_layers(doc, F):
     callout(
         doc,
         "Say this rather than have it found",
-        f"This differs from the Finance 360 build, where L1 is six passthrough views over "
+        f"This differs from the Finance build, where L1 is six passthrough views over "
         f"the share and stores nothing. Here L1 is a materialised copy: "
         f"{F['l1_rows']:,} rows, of which {F['l1_l2_duplicated_rows']:,} are duplicated "
         f"between L1 and L2. So the phrase **zero-copy** is accurate about L0 to L1 as a "
         f"pattern and inaccurate about this deployment as built. The fix is small — convert "
-        f"L1 to passthrough views over the shares, as Finance 360 already does — and until "
+        f"L1 to passthrough views over the shares, as Finance already does — and until "
         f"it is done, describe L1 as a staging copy.",
         fill=WARN_FILL,
     )
@@ -447,7 +447,7 @@ def section_limits(doc, F):
         ["L1 is not zero-copy",
          f"{F['l1_table_count']} materialised plain tables, {F['l1_rows']:,} rows, "
          f"{l1_views(F)} views, of which {F['l1_l2_duplicated_rows']:,} rows are "
-         f"duplicated in L2. Finance 360's L1 is six passthrough views; this one is a "
+         f"duplicated in L2. Finance's L1 is six passthrough views; this one is a "
          f"physical copy. Describe it as staging."],
         ["The agent has no verified queries",
          f"{am['verified_queries']} verified queries on the stage model, and "
@@ -513,7 +513,7 @@ def section_next(doc, F):
     bullet(doc,
            f"**Convert L1 to passthrough views. **It would remove "
            f"{F['l1_l2_duplicated_rows']:,} duplicated rows, make the zero-copy description "
-           f"true as built, and bring this repo in line with Finance 360. L1 currently "
+           f"true as built, and bring this repo in line with Finance. L1 currently "
            f"serves {F['app_reads_l1']} application queries, so nothing depends on its "
            f"being materialised.")
     bullet(doc,
@@ -557,7 +557,7 @@ def main():
 
     title_block(
         doc,
-        "SAP Sales 360",
+        "SAP Sales",
         "Sales reporting on SAP Business Data Cloud and Snowflake",
         f"Management summary  ·  {DATE}  ·  figures verified {F['verified_on']}",
     )

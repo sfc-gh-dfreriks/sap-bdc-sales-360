@@ -163,7 +163,7 @@ queries to add first listed in
 
 | Property | Value |
 |---|---|
-Comment | Sales Analytics Agent for SAP Sales 360 Dynamic Tables |
+Comment | Sales Analytics Agent for SAP Sales Dynamic Tables |
 Versions | `VERSION$1` |
 Default version | `LAST` |
 Orchestration | `auto` |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the two Sales 360 Word deliverables against the verified fact set.
+"""Verify the two Sales Word deliverables against the verified fact set.
 
     python3 tools/verify_word_assets.py
 

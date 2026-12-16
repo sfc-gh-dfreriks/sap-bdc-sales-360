@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shim onto the shared video builder, which lives in the Finance 360 repo.
+"""Shim onto the shared video builder, which lives in the Finance repo.
 
 The pipeline is identical for every 360 application — only the DOMAINS entry and
 the segment script differ — so it is owned in one place and both repos point at

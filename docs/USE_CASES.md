@@ -1,4 +1,4 @@
-# Use Cases — SAP BDC Sales 360
+# Use Cases — SAP BDC Sales
 
 > Joins SAP sales orders with Salesforce CRM pipeline and activity so revenue, pipeline and forecast live in one place.
 

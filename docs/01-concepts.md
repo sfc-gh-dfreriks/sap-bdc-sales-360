@@ -1,6 +1,6 @@
 # 1. Concepts
 
-What Sales 360 is, what the SAP Business Data Cloud share provides, and which
+What Sales is, what the SAP Business Data Cloud share provides, and which
 commercial questions this data can and cannot answer.
 
 All figures in this handbook were verified against the live account on
@@ -21,7 +21,7 @@ Answering "which products did we win, at what margin, against whose quota" means
 reconciling a CRM opportunity key with an SAP order key with an SAP material
 number, across objects whose column names and grains are SAP's.
 
-The usual answer is a nightly extract into a star schema. Sales 360 takes a
+The usual answer is a nightly extract into a star schema. Sales takes a
 different route: **the SAP objects stay where SAP publishes them** and Snowflake
 reads them through a share, with the joining and enrichment done in Snowflake
 rather than in a pipeline.
@@ -43,8 +43,8 @@ downstream.
 Second, and specific to this build: **the zero-copy property stops at L0**. The
 L1 schema in this repository is not a passthrough layer. It is 31 materialised
 tables holding 2,551,850 rows, of which 1,437,370 are then duplicated again into
-L2. This is the largest single architectural difference between Sales 360 and its
-sibling Finance 360, whose L1 is six views and adds no storage at all. It is
+L2. This is the largest single architectural difference between Sales and its
+sibling Finance, whose L1 is six views and adds no storage at all. It is
 recorded as a finding with a severity in
 [findings](05-findings.md#l1-is-not-zero-copy) and reflected in the object
 inventory in [architecture](02-architecture.md#l1--31-materialised-tables).

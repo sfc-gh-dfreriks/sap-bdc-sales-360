@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
-# Build the Sales 360 container image and push it to a Snowflake image
+# Build the Sales container image and push it to a Snowflake image
 # registry. Run once per region (US / EMEA / APAC).
 #
 # Usage:

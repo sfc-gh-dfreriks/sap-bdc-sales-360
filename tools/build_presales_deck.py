@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build the SAP Sales 360 presales deck.
+"""Build the SAP Sales presales deck.
 
 Ten slides for an SE to present or to lift into their own deck. Every figure is
 read from /tmp/sales_facts.json, which was produced by querying the account —
 nothing here is typed in by hand, so the deck cannot drift from the data it
 describes. Screenshots come from /tmp/sales_shots, captured from the live app.
 
-Structure mirrors the Supply Chain 360 presales deck; the content does not.
+Structure mirrors the Supply Chain presales deck; the content does not.
 Sales has a different story: the curated layer here IS a copy, and the win-rate
 reframe is the slide worth presenting.
 
@@ -171,7 +171,7 @@ def caption(slide, x, y, w, text):
 
 def s01_cover(prs, f):
     s = prs.slides.add_slide(prs.slide_layouts[13])
-    set_ph(s, 3, "SAP SALES 360")
+    set_ph(s, 3, "SAP SALES")
     set_ph(s, 0, "SAP orders and CRM opportunities on one model")
     # PH2 is a narrow 4.6" x 0.3" line — the kit caps it at ~41 characters.
     set_ph(s, 2, f"SE presales kit · verified {f['verified_on']}")
@@ -407,7 +407,7 @@ def s08_agent(prs, f, shots):
     ], accent=DK2)
 
     banner(s, 3.00, [
-        ("Finance 360 ships no agent at all. This is a Sales-only differentiator.",
+        ("Finance ships no agent at all. This is a Sales-only differentiator.",
          10, False, WHITE, 0),
     ], h=0.44, x=5.85, w=3.65)
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Sales 360 per-persona demo scripts.
+"""Build the Sales per-persona demo scripts.
 
     ~/Documents/SAP/Sales_360_Presales_Kit/02_Demo_Scripts_by_Persona.docx
 
@@ -174,7 +174,7 @@ def red_flag(doc, label, text):
 
 def cover(doc, F):
     for text_, size, bold, color, after in (
-        ("SAP Sales 360", 22, True, SAP_NAVY, 2),
+        ("SAP Sales", 22, True, SAP_NAVY, 2),
         ("Demo scripts by persona", 12, False, SNOW_BLUE, 2),
         (f"{DATE}  ·  figures verified {F['verified_on']}  ·  {F['app_url']}",
          9, False, GREY, 14),
@@ -776,7 +776,7 @@ def script_platform(doc, F):
         ("Give them the duplication figure before they compute it",
          f"\u201c{len(F['l1_l2_identical_counts'])} table names appear in both L1 and L2 with "
          f"identical row counts. That's {F['l1_l2_duplicated_rows']:,} rows stored twice. So "
-         f"this deployment is not zero-copy past the share boundary. The Finance 360 build "
+         f"this deployment is not zero-copy past the share boundary. The Finance build "
          f"does it properly — six passthrough views — and converting L1 here is a small "
          f"change, because the application makes {F['app_reads_l1']} reads of L1 "
          f"anyway.\u201d"),

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Bundle the 14 Sales 360 tables into the application package's SHARED_DATA
+Bundle the 14 Sales tables into the application package's SHARED_DATA
 schema so the Native App is self-contained (no consumer references).
 
 Modes:

@@ -126,8 +126,8 @@ The zero-copy story holds at the L0 boundary and stops immediately above it.
 
 | Layer | Objects | Object type | Dynamic tables | Rows | Storage added |
 |---|---|---|---|---|---|
-L1, Sales 360 | 31 | `BASE TABLE` | 0 | 2,551,850 | all of it |
-L1, Finance 360 | 6 | `VIEW` | 0 | — | none |
+L1, Sales | 31 | `BASE TABLE` | 0 | 2,551,850 | all of it |
+L1, Finance | 6 | `VIEW` | 0 | — | none |
 
 `SHOW DYNAMIC TABLES IN SAP_BDC_L1` returns zero rows and
 `INFORMATION_SCHEMA.TABLES` returns 31 base tables. L1 is a materialised copy of
@@ -154,15 +154,15 @@ That is **97.2% of L2's 1,478,495 rows** and **56.3% of L1's 2,551,850**. Only
 41,125 rows in L2 are genuinely new: `SALES_FORECAST_VS_ACTUAL` at 41,100 and the
 three ML tables at 25 between them.
 
-### Contrast with Finance 360, explicitly
+### Contrast with Finance, explicitly
 
-Finance 360 builds L1 as six views. Each selects from its L0 counterpart and adds
+Finance builds L1 as six views. Each selects from its L0 counterpart and adds
 column comments. The result adds naming, documentation and access control, and adds
 **no storage, no load step and no refresh lag** — a view cannot be stale.
 
-Sales 360 builds L1 as 31 tables holding 2.5m rows, which means:
+Sales builds L1 as 31 tables holding 2.5m rows, which means:
 
-| Property | Finance 360 L1 (views) | Sales 360 L1 (tables) |
+| Property | Finance L1 (views) | Sales L1 (tables) |
 |---|---|---|
 Storage | none | 2,551,850 rows |
 Load step to maintain | none | yes |

@@ -99,7 +99,7 @@ export default function Sidebar({ activePage, onNavigate }: SidebarProps) {
       <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
         <img src={`${import.meta.env.BASE_URL}snowflake_logo.svg`} alt="Snowflake" className="h-7 w-auto" />
         <span className="text-lg font-bold tracking-tight text-white">
-          SAP Sales 360
+          SAP Sales
         </span>
       </div>
 

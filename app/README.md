@@ -1,6 +1,6 @@
-# SAP Sales 360
+# SAP Sales
 
-A self-contained Snowflake Native App that runs the **SAP BDC Sales 360**
+A self-contained Snowflake Native App that runs the **SAP BDC Sales**
 dashboard (React + Express) on Snowpark Container Services.
 
 ## What's inside

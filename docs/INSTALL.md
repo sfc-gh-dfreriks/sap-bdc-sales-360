@@ -1,4 +1,4 @@
-# Install & Deploy — SAP BDC Sales 360
+# Install & Deploy — SAP BDC Sales
 
 Two paths: **A. Build the data platform** (L0→L1→L2→semantic→agent) for Snowflake
 Intelligence, and/or **B. Deploy the self-contained Native App** and publish it as

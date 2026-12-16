@@ -886,14 +886,14 @@ function lineagePayload(c: Record<string, unknown>) {
   const CRM_EXPORT = "SAP CRM / Sales Cloud export (curated into L1)";
   const extTables = n(c.product_ext_tables);
   return {
-    app: "SAP BDC Sales 360",
+    app: "SAP BDC Sales",
     database: "SAP_SALES_360",
     sourceSystems: ["SAP S/4HANA Sales (SD) — Sales Orders", "SAP S/4HANA Master Data — Product", "SAP CRM / Sales Cloud — Opportunities, Customers & Forecast"],
     summary:
       "Sales orders and product master data flow from SAP S/4HANA into Snowflake as SAP BDC zero-copy data products (L0) " +
       "and are landed as curated L1 tables. CRM opportunities, activities, sales reps, customers and the sales forecast are " +
       "loaded into L1 from a CRM export. L2 dynamic tables, ML forecast outputs and a semantic view serve this app and the " +
-      "SAP Sales 360 Cortex Agent.",
+      "SAP Sales Cortex Agent.",
     products: [
       p("S/4HANA Sales (SD)", "Sales Orders — Sales Order", "SAP_BDC_SALESORDERS_DATA_PRODUCT.SALESORDERS.SALESORDER", "SALESORDERS_SALESORDER", c.salesorder, "Order headers, revenue, customers"),
       p("S/4HANA Sales (SD)", "Sales Orders — Sales Order Item", "SAP_BDC_SALESORDERS_DATA_PRODUCT.SALESORDERS.SALESORDERITEM", "SALESORDERS_SALESORDERITEM", c.salesorderitem, "Line items, product revenue"),
@@ -919,7 +919,7 @@ function lineagePayload(c: Record<string, unknown>) {
       { name: "L0 — Bronze (BDC Zero-Copy)", tone: "bronze", objects: ["SAP_BDC_SALESORDERS_DATA_PRODUCT", "SAP_BDC_PRODUCTS_DATA_PRODUCT", "CRM export (no BDC share)"] },
       { name: "L1 — Silver (Curated Tables)", tone: "silver", objects: ["SAP_BDC_L1.SALESORDERS_SALESORDER", "SAP_BDC_L1.SALESORDERS_SALESORDERITEM", `SAP_BDC_L1.PRODUCT_* (${extTables + 4} tables)`, "SAP_BDC_L1.CRM_OPPORTUNITY_*", "SAP_BDC_L1.CUSTOMER_CUSTOMER", "SAP_BDC_L1.SALES_FORECAST"] },
       { name: "L2 — Gold (Dynamic Tables + ML + Semantic View)", tone: "gold", objects: ["SALES_360_L2.SALESORDERS_* (DT)", "SALES_360_L2.CRM_OPPORTUNITY_* (DT)", "SALES_360_L2.SALES_FORECAST_VS_ACTUAL (DT)", "SALES_360_L2.SALES_REVENUE_PREDICTIONS (ML)", "SALES_360_L2.ATTAINMENT_PREDICTIONS (ML)", "SEMANTIC.SAP_SALES_360_ANALYTICS"] },
-      { name: "AI + Application", tone: "ai", objects: ["SEMANTIC.SAP_SALES_360_AGENT (Cortex Agent)", "SAP BDC Sales 360 (React)"] },
+      { name: "AI + Application", tone: "ai", objects: ["SEMANTIC.SAP_SALES_360_AGENT (Cortex Agent)", "SAP BDC Sales (React)"] },
     ],
     note:
       "Sales orders and product master are real SAP BDC zero-copy data products; their row counts match the L1 tables. " +

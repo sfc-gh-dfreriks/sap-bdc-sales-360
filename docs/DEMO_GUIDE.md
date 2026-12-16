@@ -1,4 +1,4 @@
-# Demo Guide — SAP BDC Sales 360
+# Demo Guide — SAP BDC Sales
 
 A ~10-minute flow showing how Snowflake × SAP Business Data Cloud turns SAP Sales
 and CRM data into a live, AI-powered app. Full deck (with presenter notes):

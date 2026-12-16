@@ -23,7 +23,7 @@ goes through the smaller one. Everything else in this part follows from that.
 | Property | Value |
 |---|---|
 Name | `SAP_SALES_360.SEMANTIC.SAP_SALES_360_AGENT` |
-Comment | Sales Analytics Agent for SAP Sales 360 Dynamic Tables |
+Comment | Sales Analytics Agent for SAP Sales Dynamic Tables |
 Versions | `VERSION$1` |
 Default version | `LAST` |
 Orchestration | `auto` |

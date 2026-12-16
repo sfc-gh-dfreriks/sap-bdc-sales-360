@@ -1,4 +1,4 @@
-# SAP BDC Sales 360
+# SAP BDC Sales
 
 A reference implementation showing how to turn **SAP Business Data Cloud (BDC)
 Standard Data Products** into a live, AI-powered **sales & CRM analytics** app on

@@ -91,7 +91,7 @@ search tool).
 
 ---
 
-## Companion asset — Finance 360
+## Companion asset — Finance
 
 ### [`sfc-gh-dfreriks/sap-bdc-finance-360`](https://github.com/sfc-gh-dfreriks/sap-bdc-finance-360)
 
@@ -99,7 +99,7 @@ The sibling build over SAP finance data products. It shares the layer naming, th
 toolchain and the documentation structure, and differs in three ways that this
 handbook refers to directly:
 
-| | Finance 360 | Sales 360 |
+| | Finance | Sales |
 |---|---|---|
 L1 | 6 passthrough **views**, no storage | 31 materialised **tables**, 2,551,850 rows |
 App data sources | L2 **and** the L0 shares | L2 only, 53 reads |
@@ -108,7 +108,7 @@ App pages | 9 | 7 |
 
 The L1 contrast is the substantive one and is argued in
 [findings](05-findings.md#l1-is-not-zero-copy). The app-reads contrast cuts the
-other way: Sales 360's single-layer dependency is the cleaner of the two.
+other way: Sales's single-layer dependency is the cleaner of the two.
 
 ### Toolchain shared across the family
 
@@ -124,7 +124,7 @@ other way: Sales 360's single-layer dependency is the cleaner of the two.
 `tools/pptx_kit.py` | the PowerPoint equivalent |
 `tools/verify_word_assets.py` | checks the Word outputs |
 
-`docx_kit.py` is byte-identical to the Finance 360 copy, which is what makes the
+`docx_kit.py` is byte-identical to the Finance copy, which is what makes the
 two document sets read as one family.
 
 ---

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build the SAP Sales 360 presales kit documents.
+"""Build the SAP Sales presales kit documents.
 
-Third in the set, after Supply Chain 360 and Finance 360, and deliberately
+Third in the set, after Supply Chain and Finance, and deliberately
 consistent with them in numbering, branding and tone:
 
     00_START_HERE.docx               what is in the kit and which file to open
@@ -12,7 +12,7 @@ consistent with them in numbering, branding and tone:
 Every figure is read from /tmp/sales_facts.json, produced by tools/sales_facts.py
 straight from the account. Nothing is carried over from an earlier document.
 
-Sales 360 is not shaped like Finance 360, and the kit says so rather than reusing
+Sales is not shaped like Finance, and the kit says so rather than reusing
 the Finance narrative:
 
     - L1 here is a materialised copy, so the "no copy anywhere" line is false
@@ -131,7 +131,7 @@ def provenance_table(doc, F):
 def build_start_here(F):
     doc = Document()
     setup_page(doc)
-    title_block(doc, "SAP Sales 360", "Presales kit — start here",
+    title_block(doc, "SAP Sales", "Presales kit — start here",
                 f"{DATE} · verified against account {F['account']} · {F['region']}")
 
     body(doc, "This kit is for a Snowflake SE or partner SE who needs to show SAP "
@@ -190,7 +190,7 @@ def build_start_here(F):
     provenance_table(doc, F)
 
     h1(doc, "The companion kits")
-    body(doc, "Supply Chain 360 and Finance 360 are the sibling asset sets. Same "
+    body(doc, "Supply Chain and Finance are the sibling asset sets. Same "
               "branding, same file numbering, same medallion idea over different SAP "
               "domains. Note the layers are **not** built identically — Finance reads "
               "its share through passthrough views, Sales materialises it. If you "
@@ -209,7 +209,7 @@ def build_start_here(F):
 def build_quick_start(F):
     doc = Document()
     setup_page(doc)
-    title_block(doc, "SE Quick Start", "SAP Sales 360",
+    title_block(doc, "SE Quick Start", "SAP Sales",
                 f"{DATE} · a ten-minute path, and what to say")
 
     h1(doc, "Positioning, in three sentences")
@@ -321,7 +321,7 @@ def build_quick_start(F):
 def build_architecture(F):
     doc = Document()
     setup_page(doc)
-    title_block(doc, "Architecture and Install", "SAP Sales 360",
+    title_block(doc, "Architecture and Install", "SAP Sales",
                 f"{DATE} · the stack, and where it differs from the siblings")
 
     sv, M = F["semantic_view"], F["analyst_model"]
@@ -346,7 +346,7 @@ def build_architecture(F):
 
     h1(doc, "L1 is a copy — do not claim otherwise")
     body(doc,
-         f"This is the sharpest difference from Finance 360, which reads its share "
+         f"This is the sharpest difference from Finance, which reads its share "
          f"through passthrough views and genuinely copies nothing. Here L1 is "
          f"**{F['l1_table_count']} plain tables** holding **{F['l1_rows']:,} rows**, "
          f"with {F['l1_dynamic_count']} dynamic tables among them. The data is "
@@ -416,7 +416,7 @@ def build_architecture(F):
 def build_setup(F):
     doc = Document()
     setup_page(doc)
-    title_block(doc, "Setup and Access", "SAP Sales 360",
+    title_block(doc, "Setup and Access", "SAP Sales",
                 f"{DATE} · how to get in, and how to stand it up")
 
     h1(doc, "Pick your route")
@@ -478,7 +478,7 @@ def main() -> int:
     KIT.mkdir(parents=True, exist_ok=True)
     built = [build_start_here(F), build_quick_start(F),
              build_architecture(F), build_setup(F)]
-    print(f"Sales 360 presales kit -> {KIT}")
+    print(f"Sales presales kit -> {KIT}")
     for p in built:
         print(f"  {p.name:34s} {p.stat().st_size / 1024:6.0f} KB")
     print(f"\nfigures verified {F['verified_on']} against account {F['account']}")

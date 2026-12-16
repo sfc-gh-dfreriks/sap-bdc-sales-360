@@ -1,6 +1,6 @@
-# Architecture — SAP BDC Sales 360
+# Architecture — SAP BDC Sales
 
-Sales 360 is built on a **medallion architecture** inside Snowflake, reading SAP
+Sales is built on a **medallion architecture** inside Snowflake, reading SAP
 Sales, CRM and Product data via **SAP Business Data Cloud (BDC) zero-copy
 shares**. No ETL, no copy, full SAP business context preserved.
 
